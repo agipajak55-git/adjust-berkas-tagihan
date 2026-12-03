@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_print_adjustment" model="ir.module.category">
+        <field name="name">Print Adjustment</field>
+        <field name="description">Hak akses untuk menyesuaikan nominal cetak berkas tagihan Sales Order</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="group_sale_print_adjustment" model="res.groups">
+        <field name="name">Akses Edit Print Adjustment (Finance &amp; Admin)</field>
+        <field name="category_id" ref="module_category_print_adjustment"/>
+        <field name="comment">User dengan grup ini dapat melihat tab Print Adjustment pada Sales Order dan mengubah nominal DPP, PPN, serta Total khusus cetakan.</field>
+    </record>
+
+    <!-- Otomatis berikan akses ke grup Finance (Billing / Accountant / Billing Manager) dan Admin (Settings) -->
+    <record id="account.group_account_invoice" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('sale_print_adjustment.group_sale_print_adjustment'))]"/>
+    </record>
+
+    <record id="account.group_account_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('sale_print_adjustment.group_sale_print_adjustment'))]"/>
+    </record>
+
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('sale_print_adjustment.group_sale_print_adjustment'))]"/>
+    </record>
+</odoo>
